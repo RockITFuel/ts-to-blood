@@ -1,0 +1,7 @@
+{
+  "commit": "HEAD",
+  "repository": ".",
+  "folders": ["src"],
+  "files": [],
+  "translated": { "folders": ["src"], "leftOut": ["\\.test\\.ts$"] }
+}

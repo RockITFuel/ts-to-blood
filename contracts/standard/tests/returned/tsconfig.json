@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "Preserve",
+    "lib": ["ESNext", "DOM"],
+    "types": [],
+    "strict": true,
+    "noEmit": true
+  },
+  "include": ["handlers.ts"]
+}

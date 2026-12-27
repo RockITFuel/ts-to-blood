@@ -1,0 +1,1009 @@
+[
+  {
+    "name": "answer: plain",
+    "method": "POST",
+    "path": "/rpc/give",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{\"json\":\"plain\"}",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":{\"id\":1,\"name\":\"n\",\"none\":null,\"yes\":true}}",
+    "read": {
+      "id": 1,
+      "name": "n",
+      "none": null,
+      "yes": true
+    }
+  },
+  {
+    "name": "answer: text",
+    "method": "POST",
+    "path": "/rpc/give",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{\"json\":\"text\"}",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":\"only a text\"}",
+    "read": "only a text"
+  },
+  {
+    "name": "answer: nothing at all",
+    "method": "POST",
+    "path": "/rpc/give",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{\"json\":\"nothing at all\"}",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{}",
+    "read": {
+      "undefined": true
+    }
+  },
+  {
+    "name": "answer: null",
+    "method": "POST",
+    "path": "/rpc/give",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{\"json\":\"null\"}",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":null}",
+    "read": null
+  },
+  {
+    "name": "answer: date",
+    "method": "POST",
+    "path": "/rpc/give",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{\"json\":\"date\"}",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":{\"at\":\"2026-01-02T03:04:05.678Z\"},\"meta\":[[1,\"at\"]]}",
+    "read": {
+      "at": {
+        "Date": "2026-01-02T03:04:05.678Z"
+      }
+    }
+  },
+  {
+    "name": "answer: date without a time",
+    "method": "POST",
+    "path": "/rpc/give",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{\"json\":\"date without a time\"}",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":{\"at\":null},\"meta\":[[1,\"at\"]]}",
+    "read": {
+      "at": {
+        "Date": "none"
+      }
+    }
+  },
+  {
+    "name": "answer: bigint",
+    "method": "POST",
+    "path": "/rpc/give",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{\"json\":\"bigint\"}",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":{\"n\":\"-12\"},\"meta\":[[0,\"n\"]]}",
+    "read": {
+      "n": {
+        "bigint": "-12"
+      }
+    }
+  },
+  {
+    "name": "answer: nan",
+    "method": "POST",
+    "path": "/rpc/give",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{\"json\":\"nan\"}",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":{\"n\":null},\"meta\":[[2,\"n\"]]}",
+    "read": {
+      "n": {
+        "number": "NaN"
+      }
+    }
+  },
+  {
+    "name": "answer: infinity",
+    "method": "POST",
+    "path": "/rpc/give",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{\"json\":\"infinity\"}",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":{\"n\":null,\"m\":null}}",
+    "read": {
+      "n": null,
+      "m": null
+    }
+  },
+  {
+    "name": "answer: undefined under a key",
+    "method": "POST",
+    "path": "/rpc/give",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{\"json\":\"undefined under a key\"}",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":{\"b\":1}}",
+    "read": {
+      "b": 1
+    }
+  },
+  {
+    "name": "answer: undefined in a list",
+    "method": "POST",
+    "path": "/rpc/give",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{\"json\":\"undefined in a list\"}",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":[\"a\",null,null],\"meta\":[[3,1]]}",
+    "read": [
+      "a",
+      {
+        "undefined": true
+      },
+      null
+    ]
+  },
+  {
+    "name": "answer: url",
+    "method": "POST",
+    "path": "/rpc/give",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{\"json\":\"url\"}",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":{\"to\":\"https://example.test/a?b=1\"},\"meta\":[[4,\"to\"]]}",
+    "read": {
+      "to": {
+        "URL": "https://example.test/a?b=1"
+      }
+    }
+  },
+  {
+    "name": "answer: regexp",
+    "method": "POST",
+    "path": "/rpc/give",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{\"json\":\"regexp\"}",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":{\"like\":\"/a+/gi\"},\"meta\":[[5,\"like\"]]}",
+    "read": {
+      "like": {
+        "RegExp": "/a+/gi"
+      }
+    }
+  },
+  {
+    "name": "answer: set",
+    "method": "POST",
+    "path": "/rpc/give",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{\"json\":\"set\"}",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":{\"all\":[\"a\",\"b\"]},\"meta\":[[6,\"all\"]]}",
+    "read": {
+      "all": {
+        "Set": [
+          "a",
+          "b"
+        ]
+      }
+    }
+  },
+  {
+    "name": "answer: map",
+    "method": "POST",
+    "path": "/rpc/give",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{\"json\":\"map\"}",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":{\"by\":[[\"a\",1]]},\"meta\":[[7,\"by\"]]}",
+    "read": {
+      "by": {
+        "Map": [
+          [
+            "a",
+            1
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "name": "answer: dates in a set and in a map",
+    "method": "POST",
+    "path": "/rpc/give",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{\"json\":\"dates in a set and in a map\"}",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":{\"all\":[\"2026-01-02T03:04:05.678Z\"],\"by\":[[\"k\",\"2026-01-02T03:04:05.678Z\"]]},\"meta\":[[1,\"all\",0],[6,\"all\"],[1,\"by\",0,1],[7,\"by\"]]}",
+    "read": {
+      "all": {
+        "Set": [
+          {
+            "Date": "2026-01-02T03:04:05.678Z"
+          }
+        ]
+      },
+      "by": {
+        "Map": [
+          [
+            "k",
+            {
+              "Date": "2026-01-02T03:04:05.678Z"
+            }
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "name": "answer: a date alone",
+    "method": "POST",
+    "path": "/rpc/give",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{\"json\":\"a date alone\"}",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":\"2026-01-02T03:04:05.678Z\",\"meta\":[[1]]}",
+    "read": {
+      "Date": "2026-01-02T03:04:05.678Z"
+    }
+  },
+  {
+    "name": "answer: dates in a list",
+    "method": "POST",
+    "path": "/rpc/give",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{\"json\":\"dates in a list\"}",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":{\"rows\":[{\"at\":\"2026-01-02T03:04:05.678Z\"},{\"at\":null},{\"at\":\"2026-01-02T03:04:05.678Z\"}]},\"meta\":[[1,\"rows\",0,\"at\"],[1,\"rows\",2,\"at\"]]}",
+    "read": {
+      "rows": [
+        {
+          "at": {
+            "Date": "2026-01-02T03:04:05.678Z"
+          }
+        },
+        {
+          "at": null
+        },
+        {
+          "at": {
+            "Date": "2026-01-02T03:04:05.678Z"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "answer: keys that look like something else",
+    "method": "POST",
+    "path": "/rpc/give",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{\"json\":\"keys that look like something else\"}",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":{\"0\":\"2026-01-02T03:04:05.678Z\",\"a.b\":\"2026-01-02T03:04:05.678Z\",\"\":\"2026-01-02T03:04:05.678Z\",\"é\":\"2026-01-02T03:04:05.678Z\"},\"meta\":[[1,\"0\"],[1,\"a.b\"],[1,\"\"],[1,\"é\"]]}",
+    "read": {
+      "0": {
+        "Date": "2026-01-02T03:04:05.678Z"
+      },
+      "a.b": {
+        "Date": "2026-01-02T03:04:05.678Z"
+      },
+      "": {
+        "Date": "2026-01-02T03:04:05.678Z"
+      },
+      "é": {
+        "Date": "2026-01-02T03:04:05.678Z"
+      }
+    }
+  },
+  {
+    "name": "input: date",
+    "method": "POST",
+    "path": "/rpc/echo",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{\"json\":{\"at\":\"2026-01-02T03:04:05.678Z\"},\"meta\":[[1,\"at\"]]}",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":{\"at\":\"2026-01-02T03:04:05.678Z\"},\"meta\":[[1,\"at\"]]}",
+    "read": {
+      "at": {
+        "Date": "2026-01-02T03:04:05.678Z"
+      }
+    }
+  },
+  {
+    "name": "input: bigint",
+    "method": "POST",
+    "path": "/rpc/echo",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{\"json\":{\"n\":\"-12\"},\"meta\":[[0,\"n\"]]}",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":{\"n\":\"-12\"},\"meta\":[[0,\"n\"]]}",
+    "read": {
+      "n": {
+        "bigint": "-12"
+      }
+    }
+  },
+  {
+    "name": "input: undefined in a list",
+    "method": "POST",
+    "path": "/rpc/echo",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{\"json\":[\"a\",null,null],\"meta\":[[3,1]]}",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":[\"a\",null,null],\"meta\":[[3,1]]}",
+    "read": [
+      "a",
+      {
+        "undefined": true
+      },
+      null
+    ]
+  },
+  {
+    "name": "input: undefined under a key",
+    "method": "POST",
+    "path": "/rpc/echo",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{\"json\":{\"b\":1}}",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":{\"b\":1}}",
+    "read": {
+      "b": 1
+    }
+  },
+  {
+    "name": "input: nothing at all",
+    "method": "POST",
+    "path": "/rpc/echo",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{}",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{}",
+    "read": {
+      "undefined": true
+    }
+  },
+  {
+    "name": "a path of three names",
+    "method": "POST",
+    "path": "/rpc/deep/er/echo",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{\"json\":1}",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":1}",
+    "read": 1
+  },
+  {
+    "name": "error: an input that does not fit",
+    "method": "POST",
+    "path": "/rpc/named",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{\"json\":{\"name\":1}}",
+    "status": 400,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":{\"defined\":false,\"code\":\"BAD_REQUEST\",\"status\":400,\"message\":\"Input validation failed\",\"data\":{\"issues\":[{\"message\":\"name has to be a text\",\"path\":[\"name\"]}]}}}",
+    "read": {
+      "thrown": "ORPCError",
+      "json": {
+        "defined": false,
+        "code": "BAD_REQUEST",
+        "status": 400,
+        "message": "Input validation failed",
+        "data": {
+          "issues": [
+            {
+              "message": "name has to be a text",
+              "path": [
+                "name"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "error: a known code",
+    "method": "POST",
+    "path": "/rpc/fails/known",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{}",
+    "status": 404,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":{\"defined\":false,\"code\":\"NOT_FOUND\",\"status\":404,\"message\":\"Not there\"}}",
+    "read": {
+      "thrown": "ORPCError",
+      "json": {
+        "defined": false,
+        "code": "NOT_FOUND",
+        "status": 404,
+        "message": "Not there",
+        "data": {
+          "undefined": true
+        }
+      }
+    }
+  },
+  {
+    "name": "error: with a date in its data",
+    "method": "POST",
+    "path": "/rpc/fails/data",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{}",
+    "status": 409,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":{\"defined\":false,\"code\":\"CONFLICT\",\"status\":409,\"message\":\"Late\",\"data\":{\"since\":\"2026-01-02T03:04:05.678Z\"}},\"meta\":[[1,\"data\",\"since\"]]}",
+    "read": {
+      "thrown": "ORPCError",
+      "json": {
+        "defined": false,
+        "code": "CONFLICT",
+        "status": 409,
+        "message": "Late",
+        "data": {
+          "since": {
+            "Date": "2026-01-02T03:04:05.678Z"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "error: declared by the procedure",
+    "method": "POST",
+    "path": "/rpc/fails/declared",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{}",
+    "status": 409,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":{\"defined\":true,\"code\":\"CONFLICT\",\"status\":409,\"message\":\"It changed\"}}",
+    "read": {
+      "thrown": "ORPCError",
+      "json": {
+        "defined": true,
+        "code": "CONFLICT",
+        "status": 409,
+        "message": "It changed",
+        "data": {
+          "undefined": true
+        }
+      }
+    }
+  },
+  {
+    "name": "error: a code of the app",
+    "method": "POST",
+    "path": "/rpc/fails/own",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{}",
+    "status": 500,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":{\"defined\":false,\"code\":\"OUT_OF_STOCK\",\"status\":500,\"message\":\"None left\"}}",
+    "read": {
+      "thrown": "ORPCError",
+      "json": {
+        "defined": false,
+        "code": "OUT_OF_STOCK",
+        "status": 500,
+        "message": "None left",
+        "data": {
+          "undefined": true
+        }
+      }
+    }
+  },
+  {
+    "name": "error: thrown by accident",
+    "method": "POST",
+    "path": "/rpc/fails/unexpected",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{}",
+    "status": 500,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":{\"defined\":false,\"code\":\"INTERNAL_SERVER_ERROR\",\"status\":500,\"message\":\"Internal server error\"}}",
+    "read": {
+      "thrown": "ORPCError",
+      "json": {
+        "defined": false,
+        "code": "INTERNAL_SERVER_ERROR",
+        "status": 500,
+        "message": "Internal server error",
+        "data": {
+          "undefined": true
+        }
+      }
+    }
+  },
+  {
+    "name": "live: values",
+    "method": "POST",
+    "path": "/rpc/live/values",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{}",
+    "status": 200,
+    "headers": {
+      "content-type": "text/event-stream"
+    },
+    "answer": ": \n\nevent: message\ndata: {\"json\":{\"n\":1,\"at\":\"2026-01-02T03:04:05.678Z\"},\"meta\":[[1,\"at\"]]}\n\nevent: message\ndata: {\"json\":{\"n\":2,\"at\":\"2026-01-02T03:04:05.678Z\"},\"meta\":[[1,\"at\"]]}\n\nevent: done\ndata: {}\n\n",
+    "read": {
+      "values": [
+        {
+          "n": 1,
+          "at": {
+            "Date": "2026-01-02T03:04:05.678Z"
+          }
+        },
+        {
+          "n": 2,
+          "at": {
+            "Date": "2026-01-02T03:04:05.678Z"
+          }
+        }
+      ],
+      "end": {
+        "undefined": true
+      }
+    }
+  },
+  {
+    "name": "live: id, retry and an end value",
+    "method": "POST",
+    "path": "/rpc/live/withMeta",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{}",
+    "status": 200,
+    "headers": {
+      "content-type": "text/event-stream"
+    },
+    "answer": ": \n\nevent: message\nretry: 2000\nid: e1\ndata: {\"json\":{\"n\":1}}\n\nevent: done\ndata: {\"json\":{\"last\":true}}\n\n",
+    "read": {
+      "values": [
+        {
+          "n": 1
+        }
+      ],
+      "end": {
+        "last": true
+      }
+    }
+  },
+  {
+    "name": "live: an error on the way",
+    "method": "POST",
+    "path": "/rpc/live/fails",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "body": "{}",
+    "status": 200,
+    "headers": {
+      "content-type": "text/event-stream"
+    },
+    "answer": ": \n\nevent: message\ndata: {\"json\":1}\n\nevent: error\ndata: {\"json\":{\"defined\":false,\"code\":\"CONFLICT\",\"status\":409,\"message\":\"Stopped\",\"data\":{\"since\":\"2026-01-02T03:04:05.678Z\"}},\"meta\":[[1,\"data\",\"since\"]]}\n\n",
+    "read": {
+      "values": [
+        1
+      ],
+      "thrown": "ORPCError",
+      "json": {
+        "defined": false,
+        "code": "CONFLICT",
+        "status": 409,
+        "message": "Stopped",
+        "data": {
+          "since": {
+            "Date": "2026-01-02T03:04:05.678Z"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "GET: a procedure that reads",
+    "method": "GET",
+    "path": "/rpc/read?data=%7B%22json%22%3A%7B%22at%22%3A%222026-01-02T03%3A04%3A05.678Z%22%2C%22b%22%3A%22%C3%A9%26%3D%22%7D%2C%22meta%22%3A%5B%5B1%2C%22at%22%5D%5D%7D",
+    "requestHeaders": {},
+    "body": "",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":{\"at\":\"2026-01-02T03:04:05.678Z\",\"b\":\"é&=\"},\"meta\":[[1,\"at\"]]}",
+    "read": {
+      "at": {
+        "Date": "2026-01-02T03:04:05.678Z"
+      },
+      "b": "é&="
+    }
+  },
+  {
+    "name": "GET: any other procedure",
+    "method": "GET",
+    "path": "/rpc/echo?data=%7B%22json%22%3A1%7D",
+    "requestHeaders": {},
+    "body": "",
+    "status": 405,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "{\"json\":{\"defined\":false,\"code\":\"METHOD_NOT_SUPPORTED\",\"status\":405,\"message\":\"Method Not Supported\"}}",
+    "read": {
+      "thrown": "ORPCError",
+      "json": {
+        "defined": false,
+        "code": "METHOD_NOT_SUPPORTED",
+        "status": 405,
+        "message": "Method Not Supported",
+        "data": {
+          "undefined": true
+        }
+      }
+    }
+  },
+  {
+    "name": "batch: buffered",
+    "method": "POST",
+    "path": "/rpc/__batch__",
+    "requestHeaders": {
+      "content-type": "application/json",
+      "x-orpc-batch": "buffered"
+    },
+    "body": "[{\"body\":{\"json\":\"date\"},\"url\":\"http://app.test/rpc/give\"},{\"body\":{},\"url\":\"http://app.test/rpc/fails/known\"},{\"body\":{\"json\":{\"n\":1}},\"url\":\"http://app.test/rpc/echo\"}]",
+    "status": 207,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "answer": "[{\"index\":0,\"status\":200,\"body\":{\"json\":{\"at\":\"2026-01-02T03:04:05.678Z\"},\"meta\":[[1,\"at\"]]}},{\"index\":1,\"status\":404,\"body\":{\"json\":{\"defined\":false,\"code\":\"NOT_FOUND\",\"status\":404,\"message\":\"Not there\"}}},{\"index\":2,\"status\":200,\"body\":{\"json\":{\"n\":1}}}]",
+    "read": [
+      {
+        "at": {
+          "Date": "2026-01-02T03:04:05.678Z"
+        }
+      },
+      {
+        "thrown": "ORPCError",
+        "json": {
+          "defined": false,
+          "code": "NOT_FOUND",
+          "status": 404,
+          "message": "Not there",
+          "data": {
+            "undefined": true
+          }
+        }
+      },
+      {
+        "n": 1
+      }
+    ]
+  },
+  {
+    "name": "batch: streaming",
+    "method": "POST",
+    "path": "/rpc/__batch__",
+    "requestHeaders": {
+      "content-type": "application/json",
+      "x-orpc-batch": "streaming"
+    },
+    "body": "[{\"body\":{\"json\":\"date\"},\"url\":\"http://app.test/rpc/give\"},{\"body\":{},\"url\":\"http://app.test/rpc/fails/known\"},{\"body\":{\"json\":{\"n\":1}},\"url\":\"http://app.test/rpc/echo\"}]",
+    "status": 207,
+    "headers": {
+      "content-type": "text/event-stream"
+    },
+    "answer": ": \n\nevent: message\ndata: {\"index\":0,\"status\":200,\"body\":{\"json\":{\"at\":\"2026-01-02T03:04:05.678Z\"},\"meta\":[[1,\"at\"]]}}\n\nevent: message\ndata: {\"index\":1,\"status\":404,\"body\":{\"json\":{\"defined\":false,\"code\":\"NOT_FOUND\",\"status\":404,\"message\":\"Not there\"}}}\n\nevent: message\ndata: {\"index\":2,\"status\":200,\"body\":{\"json\":{\"n\":1}}}\n\n",
+    "read": [
+      {
+        "at": {
+          "Date": "2026-01-02T03:04:05.678Z"
+        }
+      },
+      {
+        "thrown": "ORPCError",
+        "json": {
+          "defined": false,
+          "code": "NOT_FOUND",
+          "status": 404,
+          "message": "Not there",
+          "data": {
+            "undefined": true
+          }
+        }
+      },
+      {
+        "n": 1
+      }
+    ]
+  },
+  {
+    "name": "body: no body",
+    "path": "/rpc/echo",
+    "body": "",
+    "status": 200,
+    "answer": "{}"
+  },
+  {
+    "name": "body: no json key",
+    "path": "/rpc/echo",
+    "body": "{}",
+    "status": 200,
+    "answer": "{}"
+  },
+  {
+    "name": "body: an empty list of marks",
+    "path": "/rpc/echo",
+    "body": "{\"json\":{\"a\":1},\"meta\":[]}",
+    "status": 200,
+    "answer": "{\"json\":{\"a\":1}}"
+  },
+  {
+    "name": "body: more keys beside json",
+    "path": "/rpc/echo",
+    "body": "{\"json\":1,\"other\":2}",
+    "status": 200,
+    "answer": "{\"json\":1}"
+  },
+  {
+    "name": "body: no JSON",
+    "path": "/rpc/echo",
+    "body": "{",
+    "status": 400,
+    "answer": "{\"json\":{\"defined\":false,\"code\":\"BAD_REQUEST\",\"status\":400,\"message\":\"Malformed request. Ensure the request body is properly formatted and the 'Content-Type' header is set correctly.\"}}"
+  },
+  {
+    "name": "body: a date by number",
+    "path": "/rpc/echo",
+    "body": "{\"json\":{\"at\":\"2026-01-02T03:04:05.678Z\"},\"meta\":[[1,\"at\"]]}",
+    "status": 200,
+    "answer": "{\"json\":{\"at\":\"2026-01-02T03:04:05.678Z\"},\"meta\":[[1,\"at\"]]}"
+  },
+  {
+    "name": "body: a date by name",
+    "path": "/rpc/echo",
+    "body": "{\"json\":{\"at\":\"2026-01-02T03:04:05.678Z\"},\"meta\":[[\"date\",\"at\"]]}",
+    "status": 200,
+    "answer": "{\"json\":{\"at\":\"2026-01-02T03:04:05.678Z\"}}"
+  },
+  {
+    "name": "body: a kind that nobody knows",
+    "path": "/rpc/echo",
+    "body": "{\"json\":{\"at\":\"x\"},\"meta\":[[\"other\",\"at\"]]}",
+    "status": 200,
+    "answer": "{\"json\":{\"at\":\"x\"}}"
+  },
+  {
+    "name": "body: a mark that points at nothing",
+    "path": "/rpc/echo",
+    "body": "{\"json\":{},\"meta\":[[1,\"at\"],[\"date\",\"at\"]]}",
+    "status": 400,
+    "answer": "{\"json\":{\"defined\":false,\"code\":\"BAD_REQUEST\",\"status\":400,\"message\":\"Malformed request. Ensure the request body is properly formatted and the 'Content-Type' header is set correctly.\"}}"
+  },
+  {
+    "name": "body: a mark on a value of another kind",
+    "path": "/rpc/echo",
+    "body": "{\"json\":{\"at\":1},\"meta\":[[1,\"at\"],[\"date\",\"at\"]]}",
+    "status": 400,
+    "answer": "{\"json\":{\"defined\":false,\"code\":\"BAD_REQUEST\",\"status\":400,\"message\":\"Malformed request. Ensure the request body is properly formatted and the 'Content-Type' header is set correctly.\"}}"
+  },
+  {
+    "name": "reads: a date by number",
+    "status": 200,
+    "answer": "{\"json\":{\"at\":\"2026-01-02T03:04:05.678Z\"},\"meta\":[[1,\"at\"]]}",
+    "read": {
+      "at": {
+        "Date": "2026-01-02T03:04:05.678Z"
+      }
+    }
+  },
+  {
+    "name": "reads: a date by name",
+    "status": 200,
+    "answer": "{\"json\":{\"at\":\"2026-01-02T03:04:05.678Z\"},\"meta\":[[\"date\",\"at\"]]}",
+    "read": {
+      "at": "2026-01-02T03:04:05.678Z"
+    }
+  },
+  {
+    "name": "reads: a date without a mark",
+    "status": 200,
+    "answer": "{\"json\":{\"at\":\"2026-01-02T03:04:05.678Z\"}}",
+    "read": {
+      "at": "2026-01-02T03:04:05.678Z"
+    }
+  },
+  {
+    "name": "reads: an error with status",
+    "status": 404,
+    "answer": "{\"json\":{\"defined\":false,\"code\":\"NOT_FOUND\",\"status\":404,\"message\":\"Not there\"}}",
+    "read": {
+      "thrown": "ORPCError",
+      "json": {
+        "defined": false,
+        "code": "NOT_FOUND",
+        "status": 404,
+        "message": "Not there",
+        "data": {
+          "undefined": true
+        }
+      }
+    }
+  },
+  {
+    "name": "reads: an error without status",
+    "status": 404,
+    "answer": "{\"json\":{\"defined\":false,\"code\":\"NOT_FOUND\",\"message\":\"Not there\"}}",
+    "read": {
+      "thrown": "ORPCError",
+      "json": {
+        "defined": false,
+        "code": "NOT_FOUND",
+        "status": 404,
+        "message": "Not Found",
+        "data": {
+          "body": {
+            "defined": false,
+            "code": "NOT_FOUND",
+            "message": "Not there"
+          },
+          "status": 404,
+          "headers": {
+            "content-type": "application/json"
+          }
+        }
+      }
+    }
+  }
+]

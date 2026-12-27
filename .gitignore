@@ -1,0 +1,9 @@
+node_modules/
+.cache/
+dist/
+coverage/
+*.log
+.DS_Store
+.env
+.env.*
+oracle/histories/native/controlled.so

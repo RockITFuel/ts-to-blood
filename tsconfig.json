@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "target": "esnext",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["bun"]
+  },
+  "include": [
+    "cli.ts",
+    "config.ts",
+    "source-config.ts",
+    "toolchain.ts",
+    "app/**/*.ts",
+    "capture/**/*.ts",
+    "cli/**/*.ts",
+    "contracts/core/**/*.ts",
+    "permits/**/*.ts"
+  ],
+  "exclude": ["node_modules", "examples", "oracle", "contracts/standard"]
+}
