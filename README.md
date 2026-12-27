@@ -1,5 +1,9 @@
 # ts-to-blood
 
+> [!WARNING]
+> **Experimental AI slop — not production software.**
+> This is mostly pure AI-generated slop, put online as an experiment in case anyone ever wants to waste some tokens tinkering with it. Don't expect polish, stability, or maintenance — treat it as a sandbox and use at your own risk.
+
 TypeScript to [Blood](https://github.com/anomalyco/blood) backend migration toolkit: **Spec-Extractor + Verifier** and coding-agent migration skill.
 
 `ts-to-blood` does **not** try to emit bloated machine-translated handler bodies. Instead, it extracts exact specifications from a running TypeScript backend — wire contracts, `pg` driver SQL, per-procedure checklists of rights/errors/side-effects, and static readiness gates — so you (or a coding agent) can write concise, idiomatic Blood and prove byte-for-byte parity with differential and concurrency verifiers.
