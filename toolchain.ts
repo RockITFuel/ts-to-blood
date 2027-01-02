@@ -6,7 +6,7 @@ import { join } from "node:path";
  * The Blood compiler version this toolkit targets.
  * Override the binary path with `BLOOD_BIN` or `BLOOD`, or put `blood` on `PATH`.
  */
-export const BLOOD_VERSION = "0.0.25";
+export const BLOOD_VERSION = "0.0.30";
 
 const fromEnv = (): string | undefined => {
   const configured = process.env["BLOOD_BIN"] ?? process.env["BLOOD"];
