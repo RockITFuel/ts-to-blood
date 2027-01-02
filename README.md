@@ -95,7 +95,7 @@ export default defineConfig({
 
 | Path | Contents |
 | --- | --- |
-| `cli.ts`, `config.ts`, `source-config.ts`, `toolchain.ts` | Standalone CLI entrypoint, `ToolConfig` schema/validator, `source.json` loader, Blood `0.0.25` toolchain resolver |
+| `cli.ts`, `config.ts`, `source-config.ts`, `toolchain.ts` | Standalone CLI entrypoint, `ToolConfig` schema/validator, `source.json` loader, Blood `0.0.30` toolchain resolver |
 | `app/` | Procedure discovery, gates (`check`), checklist (`proc`), SQL stub emitter (`sql`), skeleton emitter (`skeleton`), race runner (`race`), idempotency analyzer |
 | `capture/` | `pg` driver interceptor, Bun `--preload` installer, static query-site finder, `libpg-query` shape classifier, two-writer race verifier |
 | `contracts/` | Standard JSON Schema reader (`Zod` adapter), TypeScript return-type inferrer, Blood wire-type printer, oRPC 1.17.3 & 2 wire fixtures |
@@ -138,7 +138,7 @@ Companion MIT Blood ecosystem repositories from RockITFuel:
 
 `ts-to-blood` builds on and interoperates with the following upstream open-source projects:
 
-- **[Blood](https://github.com/anomalyco/blood)** (`anomalyco/blood`) — The target programming language, compiler, capability system, and test toolchain (`0.0.25`).
+- **[Blood](https://github.com/anomalyco/blood)** (`anomalyco/blood`) — The target programming language, compiler, capability system, and test toolchain (`0.0.30`).
 - **[Standard Schema](https://github.com/standard-schema/standard-schema)** (`standard-schema/standard-schema`) — The `~standard.jsonSchema` interface powering `cli.ts schema` across schema libraries.
 - **[oRPC](https://github.com/unnoq/orpc)** (`unnoq/orpc`) — The RPC protocol and wire serialization semantics (`1.17.3` and `2.x`) documented and fixture-tested in `contracts/standard/`.
 - **`@tanstack/oracles`** (TanStack Oracles) — Stateful property-based differential testing, history shrinking, and mutation-gap analysis (`oracle-gaps`) powering `oracle/histories/`.
